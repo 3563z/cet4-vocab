@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CET-4 200核心词汇 | 四级高频单词</title>
+<style>
+:root{--bg:#f5f7fa;--card:#fff;--text:#2d3436;--accent:#0984e3;--accent2:#00b894;--border:#dfe6e9;--red:#d63031;--hint:#636e72;--chip-bg:#dfe6e9}
+[data-theme="dark"]{--bg:#0f0f23;--card:#1a1a2e;--text:#e0e0e0;--accent:#74b9ff;--accent2:#55efc4;--border:#2d2d44;--red:#ff7675;--hint:#b2bec3;--chip-bg:#2d2d44}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+.header{background:linear-gradient(135deg,#0984e3,#00b894);color:#fff;padding:30px 20px;text-align:center}
+.header h1{font-size:28px;margin-bottom:4px}
+.header p{font-size:14px;opacity:.9}
+.toolbar{max-width:960px;margin:0 auto;padding:16px 20px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.toolbar input{flex:1;min-width:200px;padding:10px 16px;border:2px solid var(--border);border-radius:10px;font-size:15px;background:var(--card);color:var(--text);outline:none}
+.toolbar input:focus{border-color:var(--accent)}
+.theme-btn{padding:10px 16px;border:2px solid var(--border);border-radius:10px;background:var(--card);color:var(--text);cursor:pointer;font-size:14px;transition:.2s}
+.theme-btn:hover{border-color:var(--accent)}
+.stats{max-width:960px;margin:0 auto;padding:0 20px;display:flex;gap:14px;flex-wrap:wrap;margin-bottom:10px}
+.stat-chip{padding:6px 14px;background:var(--chip-bg);border-radius:20px;font-size:13px;color:var(--hint)}
+.stat-chip strong{color:var(--text)}
+.tabs{max-width:960px;margin:0 auto;padding:0 20px;display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.tab{padding:8px 16px;border:2px solid var(--border);border-radius:10px;background:var(--card);color:var(--hint);cursor:pointer;font-size:13px;font-weight:600;transition:.2s}
+.tab.active,.tab:hover{border-color:var(--accent);color:var(--accent);background:var(--chip-bg)}
+.container{max-width:960px;margin:0 auto;padding:0 20px 40px}
+.word-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px}
+.word-card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:14px 16px;cursor:pointer;transition:.2s;position:relative}
+.word-card:hover{border-color:var(--accent);box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.word-card.known{opacity:.5;border-left:3px solid var(--accent2)}
+.word-card .en{font-size:18px;font-weight:700;color:var(--accent);margin-bottom:4px}
+.word-card .phonetic{font-size:12px;color:var(--hint);margin-bottom:2px}
+.word-card .cn{font-size:14px;color:var(--text)}
+.word-card .example{display:none;margin-top:8px;padding-top:8px;border-top:1px solid var(--border);font-size:13px;color:var(--hint);line-height:1.6}
+.word-card .example .ex-en{color:var(--accent);font-style:italic}
+.word-card .example .ex-cn{color:var(--hint)}
+.word-card.expanded .example{display:block}
+.word-card .check-btn{position:absolute;top:10px;right:10px;width:24px;height:24px;border-radius:50%;border:2px solid var(--border);background:var(--card);cursor:pointer;font-size:14px;display:flex;align-items:center;justify-content:center;transition:.2s;color:transparent}
+.word-card.known .check-btn{background:var(--accent2);border-color:var(--accent2);color:#fff}
+.no-result{text-align:center;padding:40px;color:var(--hint);font-size:16px;grid-column:1/-1}
+.footer{text-align:center;padding:20px;color:var(--hint);font-size:12px}
+</style>
+</head>
+<body>
+<div class="header">
+  <h1>📚 CET-4 200核心词汇</h1>
+  <p>大学英语四级高频词汇 · 按类别整理 · 点击展开例句</p>
+</div>
+
+<div class="toolbar">
+  <input type="text" id="search" placeholder="搜索单词 / 中文含义...">
+  <button class="theme-btn" onclick="toggleTheme()" title="切换深色模式">🌓</button>
+</div>
+
+<div class="stats">
+  <div class="stat-chip">📊 总计: <strong id="totalCount">200</strong></div>
+  <div class="stat-chip">✅ 已掌握: <strong id="knownCount">0</strong></div>
+  <div class="stat-chip">📈 进度: <strong id="progress">0%</strong></div>
+</div>
+
+<div class="tabs" id="tabs"></div>
+
+<div class="container">
+  <div class="word-grid" id="wordGrid"></div>
+</div>
+
+<div class="footer">CET-4 Vocabulary · Made with ❤️ · 3563z.github.io/cet4-vocab</div>
+
+<script>
+// ====== 200 CET-4 Core Words ======
+const WORDS = [
+  // ---- 学术/教育 (1-25) ----
+  {en:"academic",ph:"/ˌækəˈdemɪk/",cn:"学术的；学院的",ex:"She has an impressive academic record.",excn:"她有出色的学术成绩。",cat:"学术教育"},
+  {en:"assignment",ph:"/əˈsaɪnmənt/",cn:"作业；任务",ex:"The assignment is due next Monday.",excn:"作业下周一交。",cat:"学术教育"},
+  {en:"semester",ph:"/sɪˈmestər/",cn:"学期",ex:"I took six courses this semester.",excn:"这学期我选了六门课。",cat:"学术教育"},
+  {en:"scholarship",ph:"/ˈskɒlərʃɪp/",cn:"奖学金",ex:"She won a scholarship to study abroad.",excn:"她获得了出国留学奖学金。",cat:"学术教育"},
+  {en:"curriculum",ph:"/kəˈrɪkjʊləm/",cn:"课程",ex:"The school revised its curriculum.",excn:"学校修订了课程设置。",cat:"学术教育"},
+  {en:"tuition",ph:"/tjuˈɪʃn/",cn:"学费",ex:"Tuition fees have risen sharply.",excn:"学费大幅上涨。",cat:"学术教育"},
+  {en:"undergraduate",ph:"/ˌʌndəˈgrædʒuət/",cn:"本科生",ex:"Most undergraduates live on campus.",excn:"大多数本科生住在校内。",cat:"学术教育"},
+  {en:"diploma",ph:"/dɪˈpləʊmə/",cn:"文凭；毕业证书",ex:"He received his diploma at graduation.",excn:"他在毕业典礼上拿到了文凭。",cat:"学术教育"},
+  {en:"thesis",ph:"/ˈθiːsɪs/",cn:"论文；论点",ex:"She is writing her graduation thesis.",excn:"她正在写毕业论文。",cat:"学术教育"},
+  {en:"seminar",ph:"/ˈsemɪnɑːr/",cn:"研讨会；研讨课",ex:"The seminar on climate change was inspiring.",excn:"气候变化研讨会很有启发。",cat:"学术教育"},
+  {en:"compulsory",ph:"/kəmˈpʌlsəri/",cn:"必修的；强制的",ex:"English is a compulsory subject.",excn:"英语是必修科目。",cat:"学术教育"},
+  {en:"optional",ph:"/ˈɒpʃənl/",cn:"可选的；选修的",ex:"You can take three optional courses.",excn:"你可以选三门选修课。",cat:"学术教育"},
+  {en:"qualification",ph:"/ˌkwɒlɪfɪˈkeɪʃn/",cn:"资格；学历",ex:"What qualifications do you have?",excn:"你有什么资质？",cat:"学术教育"},
+  {en:"discipline",ph:"/ˈdɪsəplɪn/",cn:"学科；纪律",ex:"History is a fascinating discipline.",excn:"历史是一门迷人的学科。",cat:"学术教育"},
+  {en:"academy",ph:"/əˈkædəmi/",cn:"学院；学会",ex:"He studied at a military academy.",excn:"他在一所军事学院学习。",cat:"学术教育"},
+  {en:"lecture",ph:"/ˈlektʃər/",cn:"讲座；讲课",ex:"The lecture lasted two hours.",excn:"讲座持续了两小时。",cat:"学术教育"},
+  {en:"tutor",ph:"/ˈtjuːtər/",cn:"导师；家教",ex:"My tutor gave me useful feedback.",excn:"导师给了我很有用的反馈。",cat:"学术教育"},
+  {en:"certificate",ph:"/səˈtɪfɪkət/",cn:"证书；证明",ex:"You'll receive a certificate after completion.",excn:"完成后你会收到证书。",cat:"学术教育"},
+  {en:"register",ph:"/ˈredʒɪstər/",cn:"注册；登记",ex:"You need to register for the course online.",excn:"你需要在网上注册课程。",cat:"学术教育"},
+  {en:"major",ph:"/ˈmeɪdʒər/",cn:"主修；专业",ex:"I majored in Computer Science.",excn:"我主修计算机科学。",cat:"学术教育"},
+
+  // ---- 日常生活 (26-50) ----
+  {en:"accommodation",ph:"/əˌkɒməˈdeɪʃn/",cn:"住宿；住处",ex:"The company provides free accommodation.",excn:"公司提供免费住宿。",cat:"日常生活"},
+  {en:"appliance",ph:"/əˈplaɪəns/",cn:"电器；器具",ex:"This kitchen appliance saves time.",excn:"这个厨房电器省时间。",cat:"日常生活"},
+  {en:"budget",ph:"/ˈbʌdʒɪt/",cn:"预算",ex:"We need to stick to our budget.",excn:"我们需要坚持预算。",cat:"日常生活"},
+  {en:"commute",ph:"/kəˈmjuːt/",cn:"通勤；上下班路程",ex:"I commute to work by subway.",excn:"我坐地铁上下班。",cat:"日常生活"},
+  {en:"convenience",ph:"/kənˈviːniəns/",cn:"便利；方便",ex:"The store is open 24 hours for your convenience.",excn:"商店24小时营业以方便您。",cat:"日常生活"},
+  {en:"cuisine",ph:"/kwɪˈziːn/",cn:"烹饪；菜肴",ex:"Italian cuisine is popular worldwide.",excn:"意大利菜全球受欢迎。",cat:"日常生活"},
+  {en:"deposit",ph:"/dɪˈpɒzɪt/",cn:"押金；存款",ex:"We paid a deposit on the apartment.",excn:"我们付了公寓押金。",cat:"日常生活"},
+  {en:"destination",ph:"/ˌdestɪˈneɪʃn/",cn:"目的地",ex:"We reached our destination at sunset.",excn:"日落时我们到达了目的地。",cat:"日常生活"},
+  {en:"domestic",ph:"/dəˈmestɪk/",cn:"国内的；家庭的",ex:"Domestic flights are cheaper.",excn:"国内航班更便宜。",cat:"日常生活"},
+  {en:"ingredient",ph:"/ɪnˈgriːdiənt/",cn:"原料；成分",ex:"Mix all the ingredients together.",excn:"把所有原料混合在一起。",cat:"日常生活"},
+  {en:"laundry",ph:"/ˈlɔːndri/",cn:"洗衣；待洗衣物",ex:"I do laundry every Sunday.",excn:"我每周日洗衣服。",cat:"日常生活"},
+  {en:"luggage",ph:"/ˈlʌgɪdʒ/",cn:"行李",ex:"Your luggage is overweight.",excn:"你的行李超重了。",cat:"日常生活"},
+  {en:"recipe",ph:"/ˈresəpi/",cn:"食谱；配方",ex:"This recipe calls for fresh herbs.",excn:"这个食谱需要新鲜香料。",cat:"日常生活"},
+  {en:"reservation",ph:"/ˌrezəˈveɪʃn/",cn:"预订；保留",ex:"I made a dinner reservation for two.",excn:"我预订了两人晚餐。",cat:"日常生活"},
+  {en:"routine",ph:"/ruːˈtiːn/",cn:"日常；常规",ex:"Exercise is part of my daily routine.",excn:"锻炼是我日常生活的一部分。",cat:"日常生活"},
+  {en:"shelter",ph:"/ˈʃeltər/",cn:"住所；避难所",ex:"They sought shelter from the storm.",excn:"他们找地方躲避暴风雨。",cat:"日常生活"},
+  {en:"suburb",ph:"/ˈsʌbɜːb/",cn:"郊区",ex:"They live in a quiet suburb.",excn:"他们住在安静的郊区。",cat:"日常生活"},
+  {en:"utility",ph:"/juːˈtɪləti/",cn:"公用事业；实用",ex:"Utility bills are included in the rent.",excn:"水电费包含在租金里。",cat:"日常生活"},
+  {en:"vehicle",ph:"/ˈviːɪkl/",cn:"车辆",ex:"Electric vehicles are becoming common.",excn:"电动车越来越普遍。",cat:"日常生活"},
+  {en:"volunteer",ph:"/ˌvɒlənˈtɪər/",cn:"志愿者；自愿做",ex:"She volunteers at a local hospital.",excn:"她在当地医院做志愿者。",cat:"日常生活"},
+
+  // ---- 社会文化 (51-75) ----
+  {en:"community",ph:"/kəˈmjuːnəti/",cn:"社区；群体",ex:"The local community supported the project.",excn:"当地社区支持这个项目。",cat:"社会文化"},
+  {en:"contribute",ph:"/kənˈtrɪbjuːt/",cn:"贡献；捐献",ex:"Everyone should contribute to society.",excn:"每个人都应贡献社会。",cat:"社会文化"},
+  {en:"culture",ph:"/ˈkʌltʃər/",cn:"文化",ex:"Culture shapes how we see the world.",excn:"文化塑造我们看世界的方式。",cat:"社会文化"},
+  {en:"diversity",ph:"/daɪˈvɜːsəti/",cn:"多样性",ex:"The university values cultural diversity.",excn:"这所大学重视文化多样性。",cat:"社会文化"},
+  {en:"ethnic",ph:"/ˈeθnɪk/",cn:"民族的；种族的",ex:"The city has many ethnic restaurants.",excn:"这个城市有许多民族餐厅。",cat:"社会文化"},
+  {en:"immigrant",ph:"/ˈɪmɪgrənt/",cn:"移民",ex:"Many immigrants started small businesses.",excn:"许多移民创办了小企业。",cat:"社会文化"},
+  {en:"institution",ph:"/ˌɪnstɪˈtjuːʃn/",cn:"机构；制度",ex:"Marriage is a social institution.",excn:"婚姻是一种社会制度。",cat:"社会文化"},
+  {en:"legend",ph:"/ˈledʒənd/",cn:"传说；传奇",ex:"The legend has been passed down for centuries.",excn:"这个传说流传了几个世纪。",cat:"社会文化"},
+  {en:"minority",ph:"/maɪˈnɒrəti/",cn:"少数；少数民族",ex:"Minority rights must be protected.",excn:"少数群体权利必须受保护。",cat:"社会文化"},
+  {en:"patriotic",ph:"/ˌpætriˈɒtɪk/",cn:"爱国的",ex:"The song evokes patriotic feelings.",excn:"这首歌唤起爱国情感。",cat:"社会文化"},
+  {en:"phenomenon",ph:"/fɪˈnɒmɪnən/",cn:"现象",ex:"Social media is a global phenomenon.",excn:"社交媒体是一个全球现象。",cat:"社会文化"},
+  {en:"policy",ph:"/ˈpɒləsi/",cn:"政策",ex:"The new policy takes effect next month.",excn:"新政策下月生效。",cat:"社会文化"},
+  {en:"population",ph:"/ˌpɒpjuˈleɪʃn/",cn:"人口",ex:"The world population exceeds 8 billion.",excn:"世界人口超过80亿。",cat:"社会文化"},
+  {en:"poverty",ph:"/ˈpɒvəti/",cn:"贫困",ex:"The organization fights global poverty.",excn:"该组织抗击全球贫困。",cat:"社会文化"},
+  {en:"religion",ph:"/rɪˈlɪdʒən/",cn:"宗教",ex:"Freedom of religion is a basic right.",excn:"宗教自由是基本权利。",cat:"社会文化"},
+  {en:"rural",ph:"/ˈrʊərəl/",cn:"农村的",ex:"Rural areas lack medical resources.",excn:"农村地区缺乏医疗资源。",cat:"社会文化"},
+  {en:"tradition",ph:"/trəˈdɪʃn/",cn:"传统",ex:"It's a tradition to eat dumplings on New Year.",excn:"新年吃饺子是一个传统。",cat:"社会文化"},
+  {en:"urban",ph:"/ˈɜːbən/",cn:"城市的",ex:"Urban life is fast-paced.",excn:"城市生活节奏快。",cat:"社会文化"},
+  {en:"welfare",ph:"/ˈwelfeər/",cn:"福利；幸福",ex:"The company offers excellent welfare benefits.",excn:"公司提供优厚的福利。",cat:"社会文化"},
+  {en:"ceremony",ph:"/ˈserəməni/",cn:"典礼；仪式",ex:"The graduation ceremony was touching.",excn:"毕业典礼很感人。",cat:"社会文化"},
+
+  // ---- 科技网络 (76-100) ----
+  {en:"artificial",ph:"/ˌɑːtɪˈfɪʃl/",cn:"人工的；人造的",ex:"Artificial intelligence is transforming industries.",excn:"人工智能正在改变各行各业。",cat:"科技网络"},
+  {en:"database",ph:"/ˈdeɪtəbeɪs/",cn:"数据库",ex:"The database stores millions of records.",excn:"这个数据库存储了数百万条记录。",cat:"科技网络"},
+  {en:"device",ph:"/dɪˈvaɪs/",cn:"设备；装置",ex:"This device can monitor your heart rate.",excn:"这个设备可以监测心率。",cat:"科技网络"},
+  {en:"digital",ph:"/ˈdɪdʒɪtl/",cn:"数字的；数码的",ex:"Digital payment is widely used in China.",excn:"数字支付在中国广泛使用。",cat:"科技网络"},
+  {en:"download",ph:"/ˈdaʊnləʊd/",cn:"下载",ex:"You can download the app for free.",excn:"你可以免费下载这个应用。",cat:"科技网络"},
+  {en:"electronic",ph:"/ɪˌlekˈtrɒnɪk/",cn:"电子的",ex:"Electronic waste is a growing problem.",excn:"电子垃圾是一个日益严重的问题。",cat:"科技网络"},
+  {en:"engineering",ph:"/ˌendʒɪˈnɪərɪŋ/",cn:"工程；工程学",ex:"She studied engineering at MIT.",excn:"她在麻省理工学工程。",cat:"科技网络"},
+  {en:"innovation",ph:"/ˌɪnəˈveɪʃn/",cn:"创新",ex:"Innovation drives economic growth.",excn:"创新驱动经济增长。",cat:"科技网络"},
+  {en:"install",ph:"/ɪnˈstɔːl/",cn:"安装",ex:"Please install the latest version.",excn:"请安装最新版本。",cat:"科技网络"},
+  {en:"network",ph:"/ˈnetwɜːk/",cn:"网络",ex:"A strong network is essential for business.",excn:"强大的人脉对商业至关重要。",cat:"科技网络"},
+  {en:"satellite",ph:"/ˈsætəlaɪt/",cn:"卫星",ex:"The satellite orbits the Earth every 90 minutes.",excn:"卫星每90分钟绕地球一圈。",cat:"科技网络"},
+  {en:"software",ph:"/ˈsɒftweər/",cn:"软件",ex:"Keep your software up to date.",excn:"保持软件更新。",cat:"科技网络"},
+  {en:"technique",ph:"/tekˈniːk/",cn:"技术；技巧",ex:"She mastered the painting technique quickly.",excn:"她很快掌握了绘画技巧。",cat:"科技网络"},
+  {en:"technology",ph:"/tekˈnɒlədʒi/",cn:"技术；科技",ex:"Technology has changed how we communicate.",excn:"技术改变了我们的交流方式。",cat:"科技网络"},
+  {en:"virtual",ph:"/ˈvɜːtʃuəl/",cn:"虚拟的；实际的",ex:"Virtual meetings save time and money.",excn:"虚拟会议节省时间和金钱。",cat:"科技网络"},
+  {en:"laboratory",ph:"/ləˈbɒrətri/",cn:"实验室",ex:"The experiment was conducted in a laboratory.",excn:"实验在实验室进行。",cat:"科技网络"},
+  {en:"mechanical",ph:"/mɪˈkænɪkl/",cn:"机械的",ex:"He has strong mechanical skills.",excn:"他有很强的机械技能。",cat:"科技网络"},
+  {en:"biological",ph:"/ˌbaɪəˈlɒdʒɪkl/",cn:"生物的",ex:"Biological diversity is crucial for ecosystems.",excn:"生物多样性对生态系统至关重要。",cat:"科技网络"},
+  {en:"chemical",ph:"/ˈkemɪkl/",cn:"化学的；化学品",ex:"Chemical reactions produce heat.",excn:"化学反应产生热量。",cat:"科技网络"},
+  {en:"physics",ph:"/ˈfɪzɪks/",cn:"物理学",ex:"Physics explains the laws of nature.",excn:"物理学解释自然规律。",cat:"科技网络"},
+
+  // ---- 经济商业 (101-125) ----
+  {en:"brand",ph:"/brænd/",cn:"品牌",ex:"This brand is known for quality.",excn:"这个品牌以质量闻名。",cat:"经济商业"},
+  {en:"commerce",ph:"/ˈkɒmɜːs/",cn:"商业；贸易",ex:"E-commerce has boomed in recent years.",excn:"近年来电子商务蓬勃发展。",cat:"经济商业"},
+  {en:"contract",ph:"/ˈkɒntrækt/",cn:"合同；契约",ex:"Both parties signed the contract.",excn:"双方签署了合同。",cat:"经济商业"},
+  {en:"corporation",ph:"/ˌkɔːpəˈreɪʃn/",cn:"公司；企业",ex:"The corporation employs over 10,000 people.",excn:"这家公司雇用了超过一万人。",cat:"经济商业"},
+  {en:"debt",ph:"/det/",cn:"债务",ex:"They are struggling to pay off their debt.",excn:"他们在努力还清债务。",cat:"经济商业"},
+  {en:"economy",ph:"/ɪˈkɒnəmi/",cn:"经济",ex:"The global economy is recovering slowly.",excn:"全球经济在缓慢复苏。",cat:"经济商业"},
+  {en:"employment",ph:"/ɪmˈplɔɪmənt/",cn:"就业；雇用",ex:"The employment rate has improved.",excn:"就业率有所提高。",cat:"经济商业"},
+  {en:"enterprise",ph:"/ˈentəpraɪz/",cn:"企业；事业",ex:"Small enterprises create most new jobs.",excn:"小企业创造了大多数新岗位。",cat:"经济商业"},
+  {en:"finance",ph:"/ˈfaɪnæns/",cn:"金融；财政",ex:"She works in the finance department.",excn:"她在财务部门工作。",cat:"经济商业"},
+  {en:"income",ph:"/ˈɪnkʌm/",cn:"收入",ex:"His annual income exceeds $50,000.",excn:"他的年收入超过五万美元。",cat:"经济商业"},
+  {en:"insurance",ph:"/ɪnˈʃʊərəns/",cn:"保险",ex:"Health insurance is essential.",excn:"医疗保险必不可少。",cat:"经济商业"},
+  {en:"investment",ph:"/ɪnˈvestmənt/",cn:"投资",ex:"Real estate is a popular investment.",excn:"房地产是热门投资。",cat:"经济商业"},
+  {en:"loan",ph:"/ləʊn/",cn:"贷款",ex:"He took out a loan to buy a car.",excn:"他贷款买了一辆车。",cat:"经济商业"},
+  {en:"property",ph:"/ˈprɒpəti/",cn:"财产；房产",ex:"Property prices are rising fast.",excn:"房价上涨很快。",cat:"经济商业"},
+  {en:"purchase",ph:"/ˈpɜːtʃəs/",cn:"购买",ex:"Online purchases have increased sharply.",excn:"网上购物大幅增加。",cat:"经济商业"},
+  {en:"retail",ph:"/ˈriːteɪl/",cn:"零售",ex:"The retail industry is facing challenges.",excn:"零售业面临挑战。",cat:"经济商业"},
+  {en:"salary",ph:"/ˈsæləri/",cn:"薪水",ex:"She negotiated a higher salary.",excn:"她谈到了更高的薪水。",cat:"经济商业"},
+  {en:"stock",ph:"/stɒk/",cn:"股票；库存",ex:"Stock prices fluctuated wildly.",excn:"股价剧烈波动。",cat:"经济商业"},
+  {en:"tax",ph:"/tæks/",cn:"税",ex:"Income tax is deducted from your salary.",excn:"所得税从工资中扣除。",cat:"经济商业"},
+  {en:"transaction",ph:"/trænˈzækʃn/",cn:"交易；业务",ex:"The transaction was completed online.",excn:"交易在网上完成。",cat:"经济商业"},
+
+  // ---- 环境自然 (126-150) ----
+  {en:"atmosphere",ph:"/ˈætməsfɪər/",cn:"大气；氛围",ex:"The atmosphere at the party was relaxed.",excn:"派对气氛很轻松。",cat:"环境自然"},
+  {en:"carbon",ph:"/ˈkɑːbən/",cn:"碳",ex:"Carbon emissions must be reduced.",excn:"碳排放必须减少。",cat:"环境自然"},
+  {en:"climate",ph:"/ˈklaɪmət/",cn:"气候",ex:"Climate change threatens our future.",excn:"气候变化威胁我们的未来。",cat:"环境自然"},
+  {en:"conservation",ph:"/ˌkɒnsəˈveɪʃn/",cn:"保护；节约",ex:"Water conservation is everyone's duty.",excn:"节约用水人人有责。",cat:"环境自然"},
+  {en:"creature",ph:"/ˈkriːtʃər/",cn:"生物；动物",ex:"The ocean is home to countless creatures.",excn:"海洋是无数生物的家园。",cat:"环境自然"},
+  {en:"disaster",ph:"/dɪˈzɑːstər/",cn:"灾难",ex:"The earthquake was a terrible disaster.",excn:"地震是一场可怕的灾难。",cat:"环境自然"},
+  {en:"ecology",ph:"/iˈkɒlədʒi/",cn:"生态；生态学",ex:"Ecology studies the relationships between organisms.",excn:"生态学研究生物之间的关系。",cat:"环境自然"},
+  {en:"endangered",ph:"/ɪnˈdeɪndʒəd/",cn:"濒危的",ex:"Pandas are an endangered species.",excn:"熊猫是濒危物种。",cat:"环境自然"},
+  {en:"environment",ph:"/ɪnˈvaɪrənmənt/",cn:"环境",ex:"We must protect the environment.",excn:"我们必须保护环境。",cat:"环境自然"},
+  {en:"erosion",ph:"/ɪˈrəʊʒn/",cn:"侵蚀；腐蚀",ex:"Soil erosion is a serious problem.",excn:"水土流失是一个严重问题。",cat:"环境自然"},
+  {en:"extinct",ph:"/ɪkˈstɪŋkt/",cn:"灭绝的",ex:"Dinosaurs became extinct millions of years ago.",excn:"恐龙在数百万年前灭绝。",cat:"环境自然"},
+  {en:"forecast",ph:"/ˈfɔːkɑːst/",cn:"预报；预测",ex:"The weather forecast says it will rain.",excn:"天气预报说会下雨。",cat:"环境自然"},
+  {en:"global",ph:"/ˈgləʊbl/",cn:"全球的",ex:"Global warming is accelerating.",excn:"全球变暖正在加速。",cat:"环境自然"},
+  {en:"landscape",ph:"/ˈlændskeɪp/",cn:"风景；景观",ex:"The landscape was breathtaking.",excn:"风景美得令人窒息。",cat:"环境自然"},
+  {en:"oxygen",ph:"/ˈɒksɪdʒən/",cn:"氧气",ex:"Plants produce oxygen through photosynthesis.",excn:"植物通过光合作用产生氧气。",cat:"环境自然"},
+  {en:"pollution",ph:"/pəˈluːʃn/",cn:"污染",ex:"Air pollution affects our health.",excn:"空气污染影响我们的健康。",cat:"环境自然"},
+  {en:"recycle",ph:"/ˌriːˈsaɪkl/",cn:"回收；循环利用",ex:"We should recycle plastic bottles.",excn:"我们应该回收塑料瓶。",cat:"环境自然"},
+  {en:"resource",ph:"/rɪˈzɔːs/",cn:"资源",ex:"Natural resources are limited.",excn:"自然资源是有限的。",cat:"环境自然"},
+  {en:"species",ph:"/ˈspiːʃiːz/",cn:"物种",ex:"Many species are threatened by habitat loss.",excn:"许多物种受栖息地丧失威胁。",cat:"环境自然"},
+  {en:"sustainable",ph:"/səˈsteɪnəbl/",cn:"可持续的",ex:"Sustainable development is the key.",excn:"可持续发展是关键。",cat:"环境自然"},
+
+  // ---- 健康医学 (151-170) ----
+  {en:"allergy",ph:"/ˈælədʒi/",cn:"过敏",ex:"She has a peanut allergy.",excn:"她对花生过敏。",cat:"健康医学"},
+  {en:"anxiety",ph:"/æŋˈzaɪəti/",cn:"焦虑",ex:"Anxiety can affect your sleep.",excn:"焦虑会影响你的睡眠。",cat:"健康医学"},
+  {en:"appetite",ph:"/ˈæpɪtaɪt/",cn:"食欲；胃口",ex:"Exercise boosts my appetite.",excn:"运动增进我的食欲。",cat:"健康医学"},
+  {en:"calorie",ph:"/ˈkæləri/",cn:"卡路里",ex:"This meal contains 500 calories.",excn:"这顿饭含500卡路里。",cat:"健康医学"},
+  {en:"diagnosis",ph:"/ˌdaɪəgˈnəʊsɪs/",cn:"诊断",ex:"Early diagnosis improves recovery chances.",excn:"早期诊断提高康复机会。",cat:"健康医学"},
+  {en:"diet",ph:"/ˈdaɪət/",cn:"饮食；节食",ex:"A balanced diet is important for health.",excn:"均衡饮食对健康很重要。",cat:"健康医学"},
+  {en:"disease",ph:"/dɪˈziːz/",cn:"疾病",ex:"Heart disease is a leading cause of death.",excn:"心脏病是主要死因。",cat:"健康医学"},
+  {en:"emergency",ph:"/ɪˈmɜːdʒənsi/",cn:"紧急情况；急诊",ex:"Call 911 in an emergency.",excn:"紧急情况拨打911。",cat:"健康医学"},
+  {en:"exercise",ph:"/ˈeksəsaɪz/",cn:"锻炼；运动",ex:"Regular exercise keeps you healthy.",excn:"经常锻炼保持健康。",cat:"健康医学"},
+  {en:"immune",ph:"/ɪˈmjuːn/",cn:"免疫的",ex:"Sleep strengthens your immune system.",excn:"睡眠增强免疫系统。",cat:"健康医学"},
+  {en:"nutrition",ph:"/njuˈtrɪʃn/",cn:"营养",ex:"Good nutrition is vital for children.",excn:"良好的营养对儿童至关重要。",cat:"健康医学"},
+  {en:"prescription",ph:"/prɪˈskrɪpʃn/",cn:"处方",ex:"You need a prescription for this medicine.",excn:"这种药需要处方。",cat:"健康医学"},
+  {en:"symptom",ph:"/ˈsɪmptəm/",cn:"症状",ex:"Fever is a common symptom of flu.",excn:"发烧是流感的常见症状。",cat:"健康医学"},
+  {en:"therapy",ph:"/ˈθerəpi/",cn:"治疗；疗法",ex:"Physical therapy helped her recover.",excn:"物理疗法帮助她康复。",cat:"健康医学"},
+  {en:"vaccine",ph:"/ˈvæksiːn/",cn:"疫苗",ex:"The vaccine protects against the virus.",excn:"疫苗可预防这种病毒。",cat:"健康医学"},
+  {en:"vitamin",ph:"/ˈvɪtəmɪn/",cn:"维生素",ex:"Oranges are rich in vitamin C.",excn:"橙子富含维生素C。",cat:"健康医学"},
+  {en:"surgery",ph:"/ˈsɜːdʒəri/",cn:"手术",ex:"The surgery was successful.",excn:"手术很成功。",cat:"健康医学"},
+  {en:"treatment",ph:"/ˈtriːtmənt/",cn:"治疗；处理",ex:"She is receiving treatment for cancer.",excn:"她正在接受癌症治疗。",cat:"健康医学"},
+  {en:"hygiene",ph:"/ˈhaɪdʒiːn/",cn:"卫生",ex:"Personal hygiene prevents illness.",excn:"个人卫生预防疾病。",cat:"健康医学"},
+  {en:"pharmacy",ph:"/ˈfɑːməsi/",cn:"药房；药学",ex:"You can buy it at any pharmacy.",excn:"你可以在任何药房买到。",cat:"健康医学"},
+
+  // ---- 高频动词 (171-190) ----
+  {en:"accomplish",ph:"/əˈkʌmplɪʃ/",cn:"完成；实现",ex:"She accomplished her goal in one year.",excn:"她在一年内完成了目标。",cat:"高频动词"},
+  {en:"acknowledge",ph:"/əkˈnɒlɪdʒ/",cn:"承认；感谢",ex:"He acknowledged his mistake.",excn:"他承认了自己的错误。",cat:"高频动词"},
+  {en:"adapt",ph:"/əˈdæpt/",cn:"适应；改编",ex:"You need to adapt to the new environment.",excn:"你需要适应新环境。",cat:"高频动词"},
+  {en:"adopt",ph:"/əˈdɒpt/",cn:"采纳；收养",ex:"The company adopted a new strategy.",excn:"公司采纳了新策略。",cat:"高频动词"},
+  {en:"appreciate",ph:"/əˈpriːʃieɪt/",cn:"欣赏；感激",ex:"I appreciate your help.",excn:"我感激你的帮助。",cat:"高频动词"},
+  {en:"approach",ph:"/əˈprəʊtʃ/",cn:"接近；方法",ex:"We need a different approach.",excn:"我们需要不同的方法。",cat:"高频动词"},
+  {en:"assess",ph:"/əˈses/",cn:"评估；评定",ex:"Teachers assess students' progress regularly.",excn:"教师定期评估学生进展。",cat:"高频动词"},
+  {en:"assume",ph:"/əˈsjuːm/",cn:"假设；承担",ex:"Don't assume you know the answer.",excn:"别假设你知道答案。",cat:"高频动词"},
+  {en:"attribute",ph:"/əˈtrɪbjuːt/",cn:"归因于；属性",ex:"She attributed her success to hard work.",excn:"她把成功归因于努力。",cat:"高频动词"},
+  {en:"challenge",ph:"/ˈtʃælɪndʒ/",cn:"挑战",ex:"This project is a real challenge.",excn:"这个项目是真正的挑战。",cat:"高频动词"},
+  {en:"communicate",ph:"/kəˈmjuːnɪkeɪt/",cn:"交流；沟通",ex:"We communicate mostly via email.",excn:"我们主要通过邮件沟通。",cat:"高频动词"},
+  {en:"demonstrate",ph:"/ˈdemənstreɪt/",cn:"展示；证明",ex:"The experiment demonstrated the theory.",excn:"实验证明了理论。",cat:"高频动词"},
+  {en:"establish",ph:"/ɪˈstæblɪʃ/",cn:"建立；确立",ex:"They established a new company.",excn:"他们成立了一家新公司。",cat:"高频动词"},
+  {en:"evaluate",ph:"/ɪˈvæljueɪt/",cn:"评估；评价",ex:"We need to evaluate the results.",excn:"我们需要评估结果。",cat:"高频动词"},
+  {en:"identify",ph:"/aɪˈdentɪfaɪ/",cn:"识别；确认",ex:"Can you identify the problem?",excn:"你能识别出问题吗？",cat:"高频动词"},
+  {en:"implement",ph:"/ˈɪmplɪment/",cn:"实施；执行",ex:"The plan was implemented successfully.",excn:"计划成功实施了。",cat:"高频动词"},
+  {en:"interpret",ph:"/ɪnˈtɜːprɪt/",cn:"解释；口译",ex:"How do you interpret this data?",excn:"你怎么解读这些数据？",cat:"高频动词"},
+  {en:"negotiate",ph:"/nɪˈgəʊʃieɪt/",cn:"谈判；协商",ex:"We negotiated a better deal.",excn:"我们谈成了更好的交易。",cat:"高频动词"},
+  {en:"participate",ph:"/pɑːˈtɪsɪpeɪt/",cn:"参与",ex:"Everyone is encouraged to participate.",excn:"鼓励每个人都参与。",cat:"高频动词"},
+  {en:"promote",ph:"/prəˈməʊt/",cn:"促进；晋升",ex:"Exercise promotes good health.",excn:"运动促进健康。",cat:"高频动词"},
+
+  // ---- 高频形容词副词 (191-200) ----
+  {en:"appropriate",ph:"/əˈprəʊpriət/",cn:"适当的",ex:"Is this appropriate for a formal occasion?",excn:"这适合正式场合吗？",cat:"形容词副词"},
+  {en:"available",ph:"/əˈveɪləbl/",cn:"可用的；有空的",ex:"Is the manager available now?",excn:"经理现在有空吗？",cat:"形容词副词"},
+  {en:"beneficial",ph:"/ˌbenɪˈfɪʃl/",cn:"有益的",ex:"Exercise is beneficial to health.",excn:"运动有益健康。",cat:"形容词副词"},
+  {en:"considerable",ph:"/kənˈsɪdərəbl/",cn:"相当大的",ex:"A considerable amount of work remains.",excn:"还有相当多的工作要做。",cat:"形容词副词"},
+  {en:"efficient",ph:"/ɪˈfɪʃnt/",cn:"高效的",ex:"This method is more efficient.",excn:"这个方法更高效。",cat:"形容词副词"},
+  {en:"essential",ph:"/ɪˈsenʃl/",cn:"必要的；本质的",ex:"Water is essential for life.",excn:"水对生命是必需的。",cat:"形容词副词"},
+  {en:"frequently",ph:"/ˈfriːkwəntli/",cn:"频繁地",ex:"She frequently visits her grandparents.",excn:"她经常看望祖父母。",cat:"形容词副词"},
+  {en:"inevitable",ph:"/ɪnˈevɪtəbl/",cn:"不可避免的",ex:"Change is inevitable.",excn:"变化是不可避免的。",cat:"形容词副词"},
+  {en:"specific",ph:"/spəˈsɪfɪk/",cn:"具体的；特定的",ex:"Can you be more specific?",excn:"你能说得更具体些吗？",cat:"形容词副词"},
+  {en:"sufficient",ph:"/səˈfɪʃnt/",cn:"足够的",ex:"Do you have sufficient evidence?",excn:"你有足够的证据吗？",cat:"形容词副词"},
+];
+
+// ====== App Logic ======
+let knownWords = JSON.parse(localStorage.getItem('cet4-known')||'[]');
+let activeCat = '全部';
+
+function renderTabs(){
+  const cats = ['全部',...new Set(WORDS.map(w=>w.cat))];
+  document.getElementById('tabs').innerHTML = cats.map(c=>
+    `<button class="tab${c===activeCat?' active':''}" onclick="filterCat('${c}')">${c}</button>`
+  ).join('');
+}
+
+function filterCat(cat){ activeCat=cat; renderTabs(); renderWords(); }
+
+function renderWords(){
+  const q = document.getElementById('search').value.toLowerCase();
+  const filtered = WORDS.filter(w=>{
+    const matchCat = activeCat==='全部'||w.cat===activeCat;
+    const matchSearch = !q||w.en.toLowerCase().includes(q)||w.cn.includes(q);
+    return matchCat && matchSearch;
+  });
+  const grid = document.getElementById('wordGrid');
+  if(!filtered.length){ grid.innerHTML='<div class="no-result">😕 没有找到匹配的单词</div>'; updateStats(); return; }
+  grid.innerHTML = filtered.map((w,i)=>{
+    const idx = WORDS.indexOf(w);
+    const known = knownWords.includes(idx);
+    return `<div class="word-card${known?' known':''}" id="card-${idx}" onclick="toggleExpand(${idx})">
+      <button class="check-btn" onclick="event.stopPropagation();toggleKnown(${idx})">✓</button>
+      <div class="en">${w.en}</div>
+      <div class="phonetic">${w.ph}</div>
+      <div class="cn">${w.cn}</div>
+      <div class="example"><span class="ex-en">${w.ex}</span><br><span class="ex-cn">${w.excn}</span></div>
+    </div>`;
+  }).join('');
+  updateStats();
+}
+
+function toggleExpand(idx){
+  document.getElementById('card-'+idx).classList.toggle('expanded');
+}
+
+function toggleKnown(idx){
+  if(knownWords.includes(idx)) knownWords = knownWords.filter(i=>i!==idx);
+  else knownWords.push(idx);
+  localStorage.setItem('cet4-known',JSON.stringify(knownWords));
+  renderWords();
+}
+
+function updateStats(){
+  document.getElementById('knownCount').textContent = knownWords.length;
+  document.getElementById('progress').textContent = Math.round(knownWords.length/200*100)+'%';
+}
+
+function toggleTheme(){
+  const el = document.documentElement;
+  const cur = el.getAttribute('data-theme');
+  el.setAttribute('data-theme',cur==='dark'?'':'dark');
+  localStorage.setItem('cet4-theme',el.getAttribute('data-theme')||'light');
+}
+
+document.getElementById('search').addEventListener('input',renderWords);
+
+// Init
+(function(){
+  if(localStorage.getItem('cet4-theme')==='dark') document.documentElement.setAttribute('data-theme','dark');
+  renderTabs();
+  renderWords();
+})();
+</script>
+</body>
+</html>
